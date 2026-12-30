@@ -310,3 +310,26 @@
   </script>
 </body>
 </html>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAZ3qYRGb4PO3ajVSlNVb3pklh0Gi8Fkmg",
+    authDomain: "sports-reservation-syste-98fed.firebaseapp.com",
+    projectId: "sports-reservation-syste-98fed",
+    storageBucket: "sports-reservation-syste-98fed.firebasestorage.app",
+    messagingSenderId: "387490924771",
+    appId: "1:387490924771:web:6314e58d1e68f7ebc11dd6",
+    measurementId: "G-6DCPD16F6L"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
