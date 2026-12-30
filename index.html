@@ -1,1 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sports Meetup — Login & Portal</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #14171c;
+      --muted: #5c6573;
+      --accent: #d92b2b;
+      --accent-dark: #b31f1f;
+      --border: #e3e6ec;
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      border: 1px solid transparent;
+    }
+    nav a:hover, nav a.active { border-color: var(--border); background: var(--bg); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .dot.connected { background: var(--ok); }
+    main {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    h1, h2 { margin: 0 0 10px; }
+    p { margin: 0 0 12px; line-height: 1.5; }
+    .muted { color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: var(--bg); }
+    .portal-links { display: grid; gap: 10px; margin-top: 12px; }
+    .portal-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .portal-link:hover { background: var(--bg); }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .status-msg.error { color: var(--accent-dark); border-color: #f3c2c2; background: #fff5f5; }
+    .status-msg.ok { color: var(--ok); border-color: #bbf7d0; background: #f0fdf4; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">Sports Meetup</span>
+      <span>Lahore Booking Platform</span>
+    </div>
+    <nav>
+      <a class="active" href="index.html">Home</a>
+      <a href="user.html">User</a>
+      <a href="manager.html">Manager</a>
+      <a href="admin.html">Admin</a>
+      <span class="status-pill" id="statusPill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Not signed in</span>
+      </span>
+    </nav>
+  </header>
 
+  <main>
+    <section class="card">
+      <h1>Welcome to Sports Meetup</h1>
+      <p class="muted">
+        Sign in with your account to book venues, manage rates and PSB requests, or oversee users and complaints.
+      </p>
+
+      <div class="portal-links">
+        <a class="portal-link" href="user.html">
+          <span>User Portal</span>
+          <span class="muted">Book venues & view history →</span>
+        </a>
+        <a class="portal-link" href="manager.html">
+          <span>Manager Portal</span>
+          <span class="muted">Rates, bookings & PSB →</span>
+        </a>
+        <a class="portal-link" href="admin.html">
+          <span>Admin Portal</span>
+          <span class="muted">Approvals, roles & issues →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="authCard">
+      <h2>Sign In or Create Account</h2>
+      <form id="authForm">
+        <label for="authName">Full Name (for new accounts)</label>
+        <input id="authName" type="text" placeholder="e.g. Ali Raza" />
+
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" required placeholder="you@example.com" />
+
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" />
+
+        <label for="authRole">Role (for new accounts)</label>
+        <select id="authRole">
+          <option value="User">User</option>
+          <option value="Manager">Manager</option>
+          <option value="Admin">Admin</option>
+        </select>
+
+        <div class="btn-row">
+          <button type="submit" id="loginBtn">Sign In</button>
+          <button type="button" class="secondary" id="registerBtn">Create Account</button>
+          <button type="button" class="secondary" id="logoutBtn" style="display:none;">Sign Out</button>
+        </div>
+      </form>
+
+      <div class="status-msg muted" id="authStatus">Not signed in.</div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { loginUser, registerUser, logoutUser, watchAuth } from "./auth.js";
+
+    const form = document.getElementById("authForm");
+    const authStatus = document.getElementById("authStatus");
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function setMessage(text, type = "") {
+      authStatus.textContent = text;
+      authStatus.className = `status-msg ${type}`.trim();
+    }
+
+    function redirectForRole(role) {
+      if (role === "Admin") location.href = "admin.html";
+      else if (role === "Manager") location.href = "manager.html";
+      else location.href = "user.html";
+    }
+
+    watchAuth((user, profile) => {
+      if (user) {
+        const displayName = profile?.name || user.email;
+        const role = profile?.role || "User";
+        statusDot.classList.add("connected");
+        statusText.textContent = `${displayName} (${role})`;
+        setMessage(`Signed in as ${displayName} — Role: ${role}`, "ok");
+        logoutBtn.style.display = "inline-block";
+      } else {
+        statusDot.classList.remove("connected");
+        statusText.textContent = "Not signed in";
+        setMessage("Not signed in.", "muted");
+        logoutBtn.style.display = "none";
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      if (!email || !password) {
+        setMessage("Please enter your email and password.", "error");
+        return;
+      }
+
+      setMessage("Signing in...", "muted");
+      try {
+        const { profile } = await loginUser({ email, password });
+        redirectForRole(profile?.role || "User");
+      } catch (err) {
+        console.error("Sign-in error:", err);
+        setMessage(`Sign-in failed: ${err.message}`, "error");
+      }
+    });
+
+    document.getElementById("registerBtn").addEventListener("click", async () => {
+      const name = document.getElementById("authName").value.trim() || "Member";
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const role = document.getElementById("authRole").value;
+
+      if (!email || password.length < 6) {
+        setMessage("Enter a valid email and a password of at least 6 characters.", "error");
+        return;
+      }
+
+      setMessage("Creating account...", "muted");
+      try {
+        const { profile } = await registerUser({ name, email, password, role });
+        redirectForRole(profile?.role || role);
+      } catch (err) {
+        console.error("Registration error:", err);
+        setMessage(`Registration failed: ${err.message}`, "error");
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      try {
+        await logoutUser();
+        setMessage("Signed out.", "muted");
+      } catch (err) {
+        console.error("Sign-out error:", err);
+        setMessage(`Sign-out failed: ${err.message}`, "error");
+      }
+    });
+  </script>
+</body>
+</html>
