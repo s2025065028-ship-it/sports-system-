@@ -279,55 +279,7 @@
 
     window.smAdminRender = renderAdmin;
     renderAdmin();
-  </script>
-
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDmvTAJUva4ogzh6jEh19OGnNjhqtg0dpc",
-      authDomain: "sportsmeetup-b3991.firebaseapp.com",
-      projectId: "sportsmeetup-b3991",
-      storageBucket: "sportsmeetup-b3991.firebasestorage.app",
-      messagingSenderId: "1037950329186",
-      appId: "1:1037950329186:web:ccc52bcecc48e438f8cc3b"
-    };
-
-    const dot = document.getElementById("fbDot");
-    const status = document.getElementById("fbStatus");
-
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      dot.classList.add("connected");
-      status.textContent = "Firebase connected";
-
-      const [uSnap, vSnap, qSnap, cSnap] = await Promise.all([
-        getDocs(collection(db, "users")),
-        getDocs(collection(db, "venues")),
-        getDocs(collection(db, "queries")),
-        getDocs(collection(db, "complaints"))
-      ]);
-
-      if (!uSnap.empty) window.smAdminState.users = uSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (!vSnap.empty) window.smAdminState.listings = vSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (!qSnap.empty) window.smAdminState.queries = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (!cSnap.empty) window.smAdminState.complaints = cSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      window.smAdminRender();
-
-      window.updateAdminFirestore = async (col, id, field, value) => {
-        try { await updateDoc(doc(db, col, id), { [field]: value }); } catch (e) { console.warn(e); }
-      };
-    } catch (err) {
-      dot.classList.add("offline");
-      status.textContent = "Offline mode";
-      console.warn("Firebase init error:", err);
-    }
-  </script>
-</body>
-</html>
-<script type="module">
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
@@ -337,13 +289,13 @@
   // Your web app's Firebase configuration
   // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
-    apiKey: "AIzaSyAZ3qYRGb4PO3ajVSlNVb3pklh0Gi8Fkmg",
-    authDomain: "sports-reservation-syste-98fed.firebaseapp.com",
-    projectId: "sports-reservation-syste-98fed",
-    storageBucket: "sports-reservation-syste-98fed.firebasestorage.app",
-    messagingSenderId: "387490924771",
-    appId: "1:387490924771:web:6314e58d1e68f7ebc11dd6",
-    measurementId: "G-6DCPD16F6L"
+    apiKey: "AIzaSyDrDszwvv8mizmp4eEcVXy8JeCPs07ZNPA",
+    authDomain: "sports-reservation-8c10d.firebaseapp.com",
+    projectId: "sports-reservation-8c10d",
+    storageBucket: "sports-reservation-8c10d.firebasestorage.app",
+    messagingSenderId: "783895067608",
+    appId: "1:783895067608:web:5d6b91bf5b198e43cd50ad",
+    measurementId: "G-T1Z2GSLC6H"
   };
 
   // Initialize Firebase
